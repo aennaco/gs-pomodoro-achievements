@@ -1,11 +1,12 @@
 /**
  * achievements.js - Served via JSDelivr
  * window.PomoAchievements will be globally available after this script loads.
+ * this is now available via https://cdn.jsdelivr.net/gh/aennaco/gs-pomodoro-achievements/achievements.js
  */
 window.PomoAchievements = {
     // Base URL for badge images (Update this with your actual GitHub repo URL)
     // Example: 'https://cdn.jsdelivr.net/gh/YourGitHubUser/YourRepoName/badges/'
-    BASE_IMAGE_URL: 'https://cdn.jsdelivr.net/gh/YourGitHubUser/YourRepoName/badges/', 
+    BASE_IMAGE_URL: 'https://cdn.jsdelivr.net/gh/aennaco/gamification-rewards/badges/',
 
     definitions: [
         {
@@ -70,13 +71,13 @@ window.PomoAchievements = {
      * @param {Array<string>} achievedBadges - List of badge IDs the user already has.
      * @returns {Array<Object>} Array of newly earned badge objects.
      */
-    checkAchievements: function(userMetrics, achievedBadges) {
+    checkAchievements: function (userMetrics, achievedBadges) {
         const newBadges = [];
-        
+
         this.definitions.forEach(ach => {
             // Check if the user has ALREADY achieved this badge
             if (!achievedBadges.includes(ach.id)) {
-                
+
                 const metricValue = userMetrics[ach.metric] || 0;
 
                 // Simple threshold check
@@ -89,7 +90,7 @@ window.PomoAchievements = {
                         image: this.BASE_IMAGE_URL + ach.badge_url,
                         unlocked_at: new Date().toISOString()
                     });
-                } 
+                }
             }
         });
 
